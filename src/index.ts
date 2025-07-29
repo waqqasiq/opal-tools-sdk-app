@@ -1,5 +1,5 @@
 import express from 'express';
-import { ToolsService, tool } from '@optimizely-opal/opal-tools-sdk';
+import { ParameterType, ToolsService, tool } from '@optimizely-opal/opal-tools-sdk';
 
 const app = express();
 const PORT = process.env.PORT || 8000;
@@ -31,6 +31,14 @@ class Tools {
   @tool({
     name: 'get_weather',
     description: 'Gets current weather for a location',
+    parameters: [
+      {
+        name: "location",
+        type: ParameterType.String,
+        description: "The location to get the weather for (e.g., 'New York')",
+        required: true,
+      }
+    ]
   })
   async getWeather(body: any) {
     const params: WeatherParameters = body.parameters ?? body;
@@ -52,6 +60,20 @@ class Tools {
   @tool({
     name: 'get_exchange_rate',
     description: 'Get the exchange rate between two currencies',
+    parameters: [
+      {
+        name: "from",
+        type: ParameterType.String,
+        description: "The currency code to convert from (e.g., 'USD')",
+        required: true,
+      },
+      {
+        name: "to",
+        type: ParameterType.String,
+        description: "The currency code to convert to (e.g., 'EUR')",
+        required: true,
+      }
+    ]
   })
   async getExchangeRate(body: any) {
     const params: ExchangeRateParameters = body.parameters ?? body;
